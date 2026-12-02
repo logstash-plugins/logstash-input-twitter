@@ -14,9 +14,8 @@ module LogStash
       private
 
       def self.verify_version
-        raise("Incompatible Twitter gem version and the LogStash::Json.load") unless ::Twitter::Version.to_s == "6.2.0"
-        # NOTE: we're also known to work with twitter gem version 7.0 which uses http 4.x
-        raise("Incompatible HTTP gem version: #{HTTP::VERSION}") if HTTP::VERSION >= '5.0' || HTTP::VERSION < '3.0'
+        raise("Incompatible Twitter gem version and the LogStash::Json.load") unless ::Twitter::Version.to_s == "8.3.2"
+        raise("Incompatible HTTP gem version: #{HTTP::VERSION}") unless HTTP::VERSION.start_with?('6.')
         # after a major upgrade, unless CI is running integration specs, please run integration specs manually
       end
 
